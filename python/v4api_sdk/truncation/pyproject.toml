@@ -1,0 +1,15 @@
+[project]
+name = "truncated"
+version = "0.1.0"
+description = "Small demo of how to use response truncation in the Nutanix v4 APIs"
+readme = "README.md"
+requires-python = "==3.9.*"
+dependencies = [
+    "ntnx-prism-py-client>=4.1.1",
+    "ntnx-vmm-py-client>=4.1.1",
+    "rich>=15.0.0",
+    "tme",
+]
+
+[tool.uv.sources]
+tme = { git = "https://github.com/nutanixdev/tme-public", subdirectory = "tme", rev = "v1.0.1" }
