@@ -23,3 +23,9 @@ build/
 
 bin/
 obj/
+
+# debug output from main.py --debug
+response_*.log
+
+# backups
+*.bak
