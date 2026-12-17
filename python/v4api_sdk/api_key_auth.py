@@ -30,7 +30,6 @@ from ntnx_iam_py_client import EntityFilter, IdentityFilter
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 def main():
     
@@ -85,7 +84,7 @@ def main():
         sa_display_name = "API key service account"
         sa_description = "Service account for API key authentication"
         key_name = "service_account_api_key"
-        acp_display_name = "API Key Auth Policy"
+        acp_display_name = "Demo Auth Policy"
 
         print("\nThe following configuration will be used for API key authentication.")
         print(f"    Username: {sa_username}")

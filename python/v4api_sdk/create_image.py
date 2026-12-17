@@ -25,7 +25,6 @@ from ntnx_clustermgmt_py_client import ApiClient as ClusterClient
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 def main():
     

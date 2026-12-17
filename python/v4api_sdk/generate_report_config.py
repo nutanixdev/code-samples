@@ -38,7 +38,6 @@ from ntnx_opsmgmt_py_client.models.opsmgmt.v4.config.Recipient import Recipient
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():
@@ -52,6 +51,8 @@ def main():
 
     utils = Utils()
     script_config = utils.get_environment()
+
+    print("[bold red]NOTE[/bold red]: This demo assumes Intelligent Operations has been migrated to NCM Next-Gen, and will attempt Prism Central connection on port [bold red]443[/bold red].")
 
     default_start = "2025-01-01T00:00:00Z"
     default_end = "2025-01-02T00:00:00Z"
@@ -80,6 +81,7 @@ def main():
             opsmgmt_config,
         ]:
             config.host = script_config.pc_ip
+            config.port = 443
             config.username = script_config.pc_username
             config.password = script_config.pc_password
             config.verify_ssl = False
@@ -198,17 +200,7 @@ v4 Python SDK.",
             async_req=False, body=new_config
         )
 
-        reporting_ext_id = create_new_config.data.ext_id
-        utils.monitor_task(
-            task_ext_id=reporting_ext_id,
-            prefix="",
-            task_name="Report config creation",
-            pc_ip=script_config.pc_ip,
-            username=script_config.pc_username,
-            password=script_config.pc_password,
-        )
-
-        print(f"Report config named {report_config_name} created.\n")
+        print(f"Report config task sent successfully.\n")
 
     except ReportingException as reporting_exception:
         print(

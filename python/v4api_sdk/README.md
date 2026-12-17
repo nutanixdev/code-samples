@@ -9,7 +9,7 @@ Note: These code samples are specific to the Nutanix v4 Python SDK.  For Python 
 - Python >=3.9 (3.9 or later)
 - The accompanying JSON files from this repository (instructions and usage provided below).
 - A suitable Python editor, e.g. **Microsoft Visual Studio Code <https://code.visualstudio.com/>**_ for GUI editing.
-- Access to a Nutanix Prism Central instance, running Nutanix Prism Central 7.5 or later
+- Access to a Nutanix Prism Central instance, running Nutanix Prism Central 7.6 or later
 
 ## Python Environment
 
@@ -21,7 +21,7 @@ Code samples in subdirectories may contain a local README.md with instructions s
 
 ## Nutanix v4 Python SDK Code Sample Usage
 
-- Clone this repository; this is critical as it ensures the accompanying `tme` module is available.
+- Clone this repository
 - Install dependencies using `uv`:
 
   ```

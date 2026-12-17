@@ -38,7 +38,6 @@ from ntnx_prism_py_client.models.prism.v4.operations.ActionType import ActionTyp
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():

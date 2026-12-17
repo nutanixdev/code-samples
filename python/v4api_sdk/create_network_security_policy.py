@@ -32,7 +32,6 @@ import ntnx_microseg_py_client.models.microseg.v4.config as v4MicrosegConfig
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():
@@ -74,7 +73,7 @@ are included in the upcoming list.\n\nPress ENTER to continue.\n"
         )
 
     # create the API class instances
-    # prism_instance = ntnx_prism_py_client.api.CategoriesApi(api_client=prism_client)
+    prism_instance = ntnx_prism_py_client.api.CategoriesApi(api_client=prism_client)
 
     # list existing categories
     # we need to know which categories already exist so the user

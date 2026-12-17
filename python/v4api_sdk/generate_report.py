@@ -21,7 +21,6 @@ from ntnx_opsmgmt_py_client.models.opsmgmt.v4.config.Recipient import Recipient
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():
