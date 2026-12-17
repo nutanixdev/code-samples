@@ -40,7 +40,6 @@ from ntnx_prism_py_client.rest import ApiException as PrismException
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():

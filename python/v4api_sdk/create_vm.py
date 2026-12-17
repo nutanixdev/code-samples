@@ -35,7 +35,6 @@ from ntnx_prism_py_client import ApiClient as PrismClient
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 def confirm_entity(api, client, entity_name: str, exclusions: list) -> str:
     """
@@ -49,7 +48,10 @@ def confirm_entity(api, client, entity_name: str, exclusions: list) -> str:
     print(f"Retrieving {entity_name} list ...")
     offset = 0
     if entity_name == "cluster":
-        entities = instance.list_clusters(async_req=False)
+        entities = instance.list_clusters(
+            async_req=False,
+            _filter="config/clusterFunction/any(a:a eq Clustermgmt.Config.ClusterFunctionRef'AOS')"
+        )
         offset = 1
     elif entity_name == "image":
         entities = instance.list_images(async_req=False)

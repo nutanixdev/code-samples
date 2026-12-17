@@ -20,7 +20,6 @@ from ntnx_vmm_py_client import DownSamplingOperator
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():
@@ -62,7 +61,7 @@ def main():
         vmm_instance = ntnx_vmm_py_client.api.VmApi(api_client=vmm_client)
 
         # get a list of VMs, filtered by name
-        vm_name = "cr-AutoAD"
+        vm_name = input("Enter the name of the VM to get stats for: ").strip()
         vm_list = vmm_instance.list_vms(async_req=False, _filter=f"name eq '{vm_name}'")  # noqa
 
         # make sure at least 1 VM was found
@@ -90,11 +89,11 @@ def main():
         # setup the stats request parameters
         # this example is AEST
 
-        # start time is "now" minus 5 minutes
+        # start time is "now" minus 4 hours
         # default in this demo is UTC+10 i.e. AEST
-        start_time = (datetime.now() - timedelta(minutes=120)).strftime("%Y-%m-%dT%H:%M:%S+10:00")
-        # end time is "now"
-        end_time = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+10:00")
+        start_time = (datetime.now() - timedelta(minutes=240)).strftime("%Y-%m-%dT%H:%M:%S+10:00")
+        # end time is "now" minus 2 hours
+        end_time = (datetime.now() - timedelta(minutes=120)).strftime("%Y-%m-%dT%H:%M:%S+10:00")
 
         start_object = datetime.fromisoformat(start_time)
         end_object = datetime.fromisoformat(end_time)

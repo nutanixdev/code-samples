@@ -2,12 +2,6 @@ version = 1
 revision = 2
 requires-python = "==3.9.*"
 
-[manifest]
-members = [
-    "nutanix-sdk-samples-private",
-    "tme",
-]
-
 [[package]]
 name = "boto3"
 version = "1.42.59"
@@ -330,7 +324,7 @@ requires-dist = [
     { name = "requests", specifier = ">=2.32.4" },
     { name = "rich", specifier = ">=14.3.2" },
     { name = "termcolor", specifier = ">=3.1.0" },
-    { name = "tme", editable = "tme" },
+    { name = "tme", git = "https://github.com/nutanixdev/tme-public?subdirectory=tme&rev=v1.0.1" },
 ]
 
 [package.metadata.requires-dev]
@@ -451,14 +445,13 @@ wheels = [
 
 [[package]]
 name = "tme"
-version = "0.1.0"
-source = { editable = "tme" }
+version = "1.0.1"
+source = { git = "https://github.com/nutanixdev/tme-public?subdirectory=tme&rev=v1.0.1#ea2b88fc22ccdd61ac8649794e97baded9b5751e" }
 dependencies = [
+    { name = "ntnx-prism-py-client" },
+    { name = "rich" },
     { name = "urllib3" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "urllib3", specifier = ">=1.26.20" }]
 
 [[package]]
 name = "urllib3"

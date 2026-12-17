@@ -38,7 +38,6 @@ from ntnx_vmm_py_client.models.vmm.v4.ahv.config.SubnetReference import SubnetRe
 
 # small library that manages commonly-used tasks across these code samples
 from tme.utils import Utils
-from tme.apiclient import ApiClient
 
 
 def main():

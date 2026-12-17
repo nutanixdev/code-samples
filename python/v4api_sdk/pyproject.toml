@@ -31,13 +31,8 @@ dev = [
     "ruff>=0.15.0",
 ]
 
-[tool.uv.workspace]
-members = [
-    "tme",
-]
-
 [tool.uv.sources]
-tme = { workspace = true }
+tme = { git = "https://github.com/nutanixdev/tme-public", subdirectory = "tme", rev = "v1.0.1" }
 
 [tool.ruff]
 line-length = 88
